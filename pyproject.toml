@@ -1,0 +1,125 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "karaoke-pipeline"
+dynamic = ["version"]
+description = "WSL2-based karaoke pipeline: Demucs vocal separation + WhisperX transcription with word-level alignment"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+   { name = "Your Name", email = "you@example.com" }
+]
+keywords = [
+   "karaoke",
+   "lyrics",
+   "audio-separation",
+   "speech-recognition",
+   "demucs",
+   "whisper",
+   "whisperx",
+   "asr",
+   "music",
+]
+classifiers = [
+   "Development Status :: 4 - Beta",
+   "Intended Audience :: End Users/Desktop",
+   "License :: OSI Approved :: MIT License",
+   "Operating System :: POSIX :: Linux",
+   "Programming Language :: Python :: 3",
+   "Programming Language :: Python :: 3.10",
+   "Programming Language :: Python :: 3.11",
+   "Programming Language :: Python :: 3.12",
+   "Topic :: Multimedia :: Sound/Audio",
+   "Topic :: Multimedia :: Sound/Audio :: Analysis",
+]
+
+dependencies = [
+   "torch>=2.0.0",
+   "torchaudio>=2.0.0",
+   "demucs>=4.0.0",
+   "whisperx @ git+https://github.com/m-bain/whisperx.git",
+   "faster-whisper>=1.0.0",
+   "numpy>=1.24.0",
+   "soundfile>=0.12.0",
+   "pyacoustid>=1.3.0",
+   "fastapi>=0.129.0",
+   "uvicorn>=0.40.0",
+   "musicbrainzngs>=0.7.1",
+   "librosa>=0.11.0",
+   "aubio>=0.4.9",
+   "lyricsgenius>=3.0.0",
+   "python-dotenv>=1.0.0",
+   "python-multipart",
+]
+
+[project.optional-dependencies]
+dev = [
+   "pytest>=7.0",
+   "black>=23.0",
+   "ruff>=0.1.0",
+   "mypy>=1.0",
+]
+
+[project.scripts]
+karaoke-pipeline = "karaoke_pipeline.main:main"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/karaoke-pipeline"
+Repository = "https://github.com/yourusername/karaoke-pipeline"
+Issues = "https://github.com/yourusername/karaoke-pipeline/issues"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.version]
+path = "karaoke_pipeline/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["karaoke_pipeline"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311", "py312"]
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I", "N", "W", "UP", "B", "C4", "SIM"]
+ignore = ["E501"]
+
+[tool.uv]
+managed = true
+override-dependencies = [
+    "torchcodec>=0.6.0; (sys_platform == 'linux' and platform_machine == 'x86_64') or sys_platform == 'darwin' or sys_platform == 'win32'",
+]
+
+[tool.uv.sources]
+whisperx = { git = "https://github.com/m-bain/whisperx.git" }
+torch = [
+  { index = "pytorch-cpu", marker = "sys_platform == 'darwin'" },
+  { index = "pytorch-cpu", marker = "platform_machine != 'x86_64' and sys_platform != 'darwin'" },
+  { index = "pytorch", marker = "platform_machine == 'x86_64' and sys_platform != 'darwin'" },
+]
+torchaudio = [
+  { index = "pytorch-cpu", marker = "sys_platform == 'darwin'" },
+  { index = "pytorch-cpu", marker = "platform_machine != 'x86_64' and sys_platform != 'darwin'" },
+  { index = "pytorch", marker = "platform_machine == 'x86_64' and sys_platform != 'darwin'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true

@@ -1,0 +1,63 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+venv/
+env/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Media files
+*.mp3
+*.wav
+*.m4a
+*.flac
+*.ogg
+*.ac3
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+
+# IDE / Editor
+.DS_Store
+.vscode/
+.idea/
+
+# Node/Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+
+# Local development / temporary scripts
+debug_*.py
+check_*.py
+migrate_db.py
+recover_db.py
+update_existing_artwork.py
+run_dev.sh
+
+# Temporary artifacts
+aligned_lyrics.json
+raw_transcription.json
+lyrics.txt
+temp_uploads/
+.pytest_cache/
+
+# uv files
+uv.lock
